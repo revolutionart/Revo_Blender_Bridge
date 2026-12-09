@@ -7,7 +7,10 @@ icon buttons down its left side: **Bridge**, **Integrations**, **Utilities** and
 Each DCC has its own collapsible section, collapsed by default; click anywhere
 on a header to open or close it. Sections are color coded so you can scan the
 panel and find the tool you need, and each DCC keeps the same color and order
-(ZBrush, Toolbag, Painter, Maya) on every tab.
+(ZBrush, Toolbag, Painter, Maya) on every tab. **Blender Texture Bake** comes last.
+
+In a narrow sidebar the icon buttons move to a row under the title. The button at
+the top right switches to the classic Blender panel.
 
 ![REVO Bridge main panel](../assets/img/tool_overview.png){ .doc-shot }
 
@@ -19,13 +22,17 @@ Status first, then per-DCC export/import.
 | --- | --- |
 | Bridge Server | Running or stopped, plus which DCCs Blender can see |
 | ZBrush | Export to ZBrush, Import from ZBrush. Warns that receive overwrites the active SubTool |
-| Marmoset Toolbag 5 | Export to Toolbag (launches Toolbag with the plugin), Import from Toolbag (needs **Edit > Plugins > Revo_Bridge** already open), baker naming and **Create Bake Project** |
-| Substance 3D Painter | Create / Update Painter Project, Import Textures from Painter, Bake Project (Name as Low/High, Validate Names, Create Low/Low Bake, Create Low/High Bake) |
+| Marmoset Toolbag 5 | Create Toolbag Project (launches Toolbag with the plugin), Update Mesh in Toolbag, Import from Toolbag (needs **Edit > Plugins > Revo_Bridge** already open), Bake Project (Name as Low/High, Validate Names, Create Low/Low Bake, Create Low/High Bake) |
+| Substance 3D Painter | Create Painter Project, Update Mesh in Painter, Import Textures from Painter, Bake Project (Name as Low/High, Validate Names, Create Low/Low Bake, Create Low/High Bake) |
 | Maya | Export to Maya, Import from Maya |
+| Blender Texture Bake | Bake High Textures to Low: bakes the textures of a `_high` mesh onto its `_low` mesh in Blender |
+
+The **Update Mesh** buttons appear once you have created a project. **Include High
+Poly** also sends the `_high` meshes again.
 
 A pending import shows a per-DCC **Clear … Pending** button. Use it when a stale file is blocking a new send.
 
-**Create Bake Project** always exports FBX for Toolbag Quick Loader, even when **Export Format** is USD.
+**Bake Project** always exports FBX for Toolbag Quick Loader, even when **Export Format** is USD.
 
 ## Integrations
 
@@ -50,7 +57,7 @@ applications before using the uninstall action.
 Quick settings live here so you do not have to open Blender Preferences for every path.
 
 - **Clear Pending Data** and **Open Transfer Folder**
-- Per-DCC expandable blocks for ZBrush, Toolbag, Painter and Maya (same order as the Bridge tab)
+- Per-DCC expandable blocks for ZBrush, Toolbag, Painter and Maya (same order as the Bridge tab), then Blender Texture Bake
 - Painter existing-project working-copy status under Substance 3D Painter
 - Toolbag baker output, maps, geometry, tangents and presets
 
