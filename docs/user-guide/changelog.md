@@ -1,5 +1,97 @@
 # Changelog
 
+## 1.1.5
+
+!!! note "Upgrading"
+    1. Install 1.1.5 in Blender.
+    2. Click **Install / Update All DCC Plugins** under **Integrations** and
+       restart the apps you have open.
+    3. Create your Painter or Toolbag project. The update button then appears
+       below the create button.
+
+    The update buttons only work with projects created with 1.1.5 or later.
+
+### New
+
+- **Update Mesh in Painter** and **Update Mesh in Toolbag** send changed meshes
+  to the project you already have open, for bake projects and plain projects.
+  Painter keeps your layers, masks, paint strokes and baker settings. Toolbag
+  keeps your materials, placement, bake groups, cage offsets and map settings.
+  Rebake afterwards if UVs or shapes changed.
+- **Include High Poly** also sends the existing `_high` meshes again. Leave it
+  off when only the low changed, such as new UVs.
+- Choose the channels of new Painter projects under **Utilities > Substance 3D
+  Painter > Channels**. Turn on **Set Channels** and tick what you want. The list
+  follows the shader picked in Shader Settings, 30 channels for OpenPBR, plus up
+  to 32 user channels.
+- **Import Textures from Painter** also brings in emission, coat, sheen,
+  subsurface, transmission, anisotropy, specular level and diffuse roughness.
+  Channels Blender has no input for load as unconnected image nodes.
+- **Fit Cage to Meshes** for Toolbag bake projects sizes the cage of every bake
+  group to just cover its `_high` mesh. It replaces Estimate Cage Offset.
+
+### Improved
+
+- Create, update, install, texture bake and preset buttons show their result in
+  the panel: green with what was done, or red with the reason it failed.
+- Creating a Painter project updates the Painter plugin for you.
+- **Bake High Textures to Low** has its own **Blender Texture Bake** section.
+- **Export to Toolbag** is now called **Create Toolbag Project**.
+- Presets have **Save** and **Delete** side by side, and Save writes to the
+  preset you loaded.
+- The sidebar panel is as tall as its content and no longer has a light border.
+
+### Fixed
+
+- Toolbag cage offsets and the AO, bent normal and height distances were 100
+  times too large. They are Blender units again. If you entered tiny values to
+  make up for it, reset them.
+- Painter shader settings appeared only after Painter had loaded its whole
+  library. They are now set as soon as the project opens if it already uses the
+  picked shader, such as OpenPBR. Switching to another shader still waits for the
+  library.
+- Painter's Specular Color now connects to Specular Tint instead of Specular IOR
+  Level.
+
+## 1.1.4
+
+### New
+
+- **Bake High Textures to Low** bakes Base Color, Metallic, Roughness and Normal
+  from a textured `_high` mesh onto its `_low` mesh, and gives the low a new
+  material with those textures. Painter's baker cannot transfer textures, so
+  Blender does it first. Blender stays responsive while it bakes, a progress
+  panel shows the time left, and Esc cancels.
+- Bake cage for that texture bake: **Use Cage**, **Cage Offset** and **Show Cage**,
+  which draws the cage around your `_low` meshes while you adjust it.
+
+### Fixed
+
+- The sidebar panel covered Blender's category tabs when the sidebar was dragged
+  very narrow.
+
+## 1.1.3
+
+### New
+
+- Painter **Shader Settings** under **Utilities**: pick any of Painter's 17
+  starter shaders and its settings for every new Painter project. Painter presets
+  store them.
+- **Antialiasing** for Painter bake projects, 8x8 by default.
+
+### Fixed
+
+- Substance 3D Painter 12.2 could hang on "Loading scene ..." when REVO Bridge
+  started it with a new project.
+
+## 1.1.2
+
+### Improved
+
+- **Name as Low** and **Name as High** keep each mesh's own name and only add
+  `_low` or `_high`. Tick **Rename to Group** to give all selected meshes one bake
+  group name, as before.
+
 ## 1.1.1
 
 ### Fixed
